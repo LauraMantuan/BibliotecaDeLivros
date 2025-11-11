@@ -1,0 +1,65 @@
+﻿@model IEnumerable<BibliotecaDeLivros.Models.Emprestimo>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Empréstimos</h1>
+
+<p>
+    <a asp-action="Create">Criar Novo</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Livro)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Aluno)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DataEmprestimo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DataDevolucao)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                @Html.DisplayFor(modelItem => item.Livro.Titulo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Aluno.Nome)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DataEmprestimo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DataDevolucao)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                    @if (item.DataDevolucao == null)
+                    {
+                        <!-- Se ainda não devolveu, mostra o botão normal -->
+                        <a asp-action="Devolver" asp-route-id="@item.Id" class="btn btn-success btn-sm">Devolver</a>
+                    }
+                    else
+                    {
+                        <!-- Se já devolveu, mostra botão desativado -->
+                        <button class="btn btn-secondary btn-sm" disabled>Devolvido</button>
+                    }
+            </td>
+        </tr>
+    }
+}
+        
+    </tbody>
+</table>
